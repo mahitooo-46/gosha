@@ -1,0 +1,268 @@
+<html>
+<head>
+<title>TreasureGame.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+.s5 { color: #2aacb8;}
+.s6 { color: #5f826b; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+TreasureGame.java</font>
+</center></td></tr></table>
+<pre><span class="s0">// Импортируем необходимые классы</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">Random</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">java</span><span class="s3">.</span><span class="s1">util</span><span class="s3">.</span><span class="s1">Scanner</span><span class="s3">;</span>
+
+<span class="s0">// Объявляем публичный класс TreasureGame</span>
+<span class="s2">public class </span><span class="s1">TreasureGame </span><span class="s3">{</span>
+
+    <span class="s0">// --- КЛАСС МОНСТРА (теперь правильно - вне метода main) ---</span>
+    <span class="s2">static class </span><span class="s1">Monster </span><span class="s3">{</span>
+        <span class="s1">String name</span><span class="s3">;      </span><span class="s0">// Имя монстра</span>
+        <span class="s2">int </span><span class="s1">power</span><span class="s3">;        </span><span class="s0">// Сила монстра</span>
+        <span class="s2">int </span><span class="s1">speed</span><span class="s3">;        </span><span class="s0">// Скорость монстра</span>
+        <span class="s2">int </span><span class="s1">x</span><span class="s3">;            </span><span class="s0">// Позиция монстра по X</span>
+        <span class="s2">int </span><span class="s1">y</span><span class="s3">;            </span><span class="s0">// Позиция монстра по Y</span>
+        <span class="s2">char </span><span class="s1">symbol</span><span class="s3">;      </span><span class="s0">// Символ для отображения на карте</span>
+
+        <span class="s0">// Конструктор монстра</span>
+        <span class="s2">public </span><span class="s1">Monster</span><span class="s3">(</span><span class="s1">String name</span><span class="s3">, </span><span class="s2">int </span><span class="s1">power</span><span class="s3">, </span><span class="s2">int </span><span class="s1">speed</span><span class="s3">, </span><span class="s2">int </span><span class="s1">startX</span><span class="s3">, </span><span class="s2">int </span><span class="s1">startY</span><span class="s3">) {</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">name </span><span class="s3">= </span><span class="s1">name</span><span class="s3">;</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">power </span><span class="s3">= </span><span class="s1">power</span><span class="s3">;</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">speed </span><span class="s3">= </span><span class="s1">speed</span><span class="s3">;</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">x </span><span class="s3">= </span><span class="s1">startX</span><span class="s3">;</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">y </span><span class="s3">= </span><span class="s1">startY</span><span class="s3">;</span>
+            <span class="s2">this</span><span class="s3">.</span><span class="s1">symbol </span><span class="s3">= </span><span class="s4">'M'</span><span class="s3">; </span><span class="s0">// Символ монстра (можно заменить на 'M' если эмодзи не работают)</span>
+        <span class="s3">}</span>
+
+        <span class="s0">// Метод для отображения информации о монстре</span>
+        <span class="s2">public void </span><span class="s1">displayInfo</span><span class="s3">() {</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Монстр &quot; </span><span class="s3">+ </span><span class="s1">name </span><span class="s3">+ </span><span class="s4">&quot; [сила: &quot; </span><span class="s3">+ </span><span class="s1">power </span><span class="s3">+ </span><span class="s4">&quot;, скорость: &quot; </span><span class="s3">+ </span><span class="s1">speed </span><span class="s3">+</span>
+                    <span class="s4">&quot;] в точке (&quot; </span><span class="s3">+ </span><span class="s1">x </span><span class="s3">+ </span><span class="s4">&quot;,&quot; </span><span class="s3">+ </span><span class="s1">y </span><span class="s3">+ </span><span class="s4">&quot;) &quot; </span><span class="s3">+ </span><span class="s1">symbol</span><span class="s3">);</span>
+        <span class="s3">}</span>
+
+        <span class="s0">// Метод для получения символа монстра</span>
+        <span class="s2">public char </span><span class="s1">getSymbol</span><span class="s3">() {</span>
+            <span class="s2">return </span><span class="s1">symbol</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+
+    <span class="s0">// Главный метод main</span>
+    <span class="s2">public static void </span><span class="s1">main</span><span class="s3">(</span><span class="s1">String</span><span class="s3">[] </span><span class="s1">args</span><span class="s3">) {</span>
+
+        <span class="s0">// --- СОЗДАЁМ МОНСТРА ---</span>
+        <span class="s0">// Параметры: имя, сила, скорость, начальная позиция X, начальная позиция Y</span>
+        <span class="s1">Monster monster </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Monster</span><span class="s3">(</span><span class="s4">&quot;Гоша&quot;</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">1</span><span class="s3">, </span><span class="s5">2</span><span class="s3">, </span><span class="s5">2</span><span class="s3">);</span>
+
+        <span class="s0">// Выводим информацию о монстре</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;=== ИНФОРМАЦИЯ О МОНСТРЕ ===&quot;</span><span class="s3">);</span>
+        <span class="s1">monster</span><span class="s3">.</span><span class="s1">displayInfo</span><span class="s3">();</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">();</span>
+
+        <span class="s0">// Границы карты</span>
+        <span class="s2">final int </span><span class="s1">MIN_X </span><span class="s3">= -</span><span class="s5">5</span><span class="s3">;</span>
+        <span class="s2">final int </span><span class="s1">MAX_X </span><span class="s3">= </span><span class="s5">5</span><span class="s3">;</span>
+        <span class="s2">final int </span><span class="s1">MIN_Y </span><span class="s3">= -</span><span class="s5">5</span><span class="s3">;</span>
+        <span class="s2">final int </span><span class="s1">MAX_Y </span><span class="s3">= </span><span class="s5">5</span><span class="s3">;</span>
+
+        <span class="s0">// Начальные координаты игрока</span>
+        <span class="s2">int </span><span class="s1">playerX </span><span class="s3">= </span><span class="s5">0</span><span class="s3">;</span>
+        <span class="s2">int </span><span class="s1">playerY </span><span class="s3">= </span><span class="s5">0</span><span class="s3">;</span>
+
+        <span class="s0">// Генерируем координаты сундука</span>
+        <span class="s1">Random random </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Random</span><span class="s3">();</span>
+        <span class="s2">int </span><span class="s1">treasureX </span><span class="s3">= </span><span class="s1">random</span><span class="s3">.</span><span class="s1">nextInt</span><span class="s3">(</span><span class="s1">MAX_X </span><span class="s3">- </span><span class="s1">MIN_X </span><span class="s3">+ </span><span class="s5">1</span><span class="s3">) + </span><span class="s1">MIN_X</span><span class="s3">;</span>
+        <span class="s2">int </span><span class="s1">treasureY </span><span class="s3">= </span><span class="s1">random</span><span class="s3">.</span><span class="s1">nextInt</span><span class="s3">(</span><span class="s1">MAX_Y </span><span class="s3">- </span><span class="s1">MIN_Y </span><span class="s3">+ </span><span class="s5">1</span><span class="s3">) + </span><span class="s1">MIN_Y</span><span class="s3">;</span>
+
+        <span class="s0">// Флаг найденного сундука</span>
+        <span class="s2">boolean </span><span class="s1">treasureFound </span><span class="s3">= </span><span class="s2">false</span><span class="s3">;</span>
+
+        <span class="s0">// Создаём сканер для ввода</span>
+        <span class="s1">Scanner scanner </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Scanner</span><span class="s3">(</span><span class="s1">System</span><span class="s3">.</span><span class="s1">in</span><span class="s3">);</span>
+
+        <span class="s0">// Выводим приветствие</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;=== ПОИСК СОКРОВИЩ С МОНСТРОМ ===&quot;</span><span class="s3">);</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Карта размером от &quot; </span><span class="s3">+ </span><span class="s1">MIN_X </span><span class="s3">+ </span><span class="s4">&quot; до &quot; </span><span class="s3">+ </span><span class="s1">MAX_X </span><span class="s3">+ </span><span class="s4">&quot; по X и от &quot; </span><span class="s3">+ </span><span class="s1">MIN_Y </span><span class="s3">+ </span><span class="s4">&quot; до &quot; </span><span class="s3">+ </span><span class="s1">MAX_Y </span><span class="s3">+ </span><span class="s4">&quot; по Y&quot;</span><span class="s3">);</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Управление: w (вверх), s (вниз), a (влево), d (вправо), q (выход)&quot;</span><span class="s3">);</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;👤 - это ты | 👾 - это монстр | 💰 - это сокровище&quot;</span><span class="s3">);</span>
+
+        <span class="s0">// Показываем начальную карту с игроком и монстром</span>
+        <span class="s1">displayMapWithMonster</span><span class="s3">(</span><span class="s1">playerX</span><span class="s3">, </span><span class="s1">playerY</span><span class="s3">, </span><span class="s1">monster</span><span class="s3">, </span><span class="s1">treasureX</span><span class="s3">, </span><span class="s1">treasureY</span><span class="s3">, </span><span class="s1">MIN_X</span><span class="s3">, </span><span class="s1">MAX_X</span><span class="s3">, </span><span class="s1">MIN_Y</span><span class="s3">, </span><span class="s1">MAX_Y</span><span class="s3">, </span><span class="s2">false</span><span class="s3">);</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Твои координаты: (&quot; </span><span class="s3">+ </span><span class="s1">playerX </span><span class="s3">+ </span><span class="s4">&quot;, &quot; </span><span class="s3">+ </span><span class="s1">playerY </span><span class="s3">+ </span><span class="s4">&quot;)&quot;</span><span class="s3">);</span>
+
+        <span class="s0">// Игровой цикл</span>
+        <span class="s2">while </span><span class="s3">(!</span><span class="s1">treasureFound</span><span class="s3">) {</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">Куда идем? &quot;</span><span class="s3">);</span>
+            <span class="s1">String input </span><span class="s3">= </span><span class="s1">scanner</span><span class="s3">.</span><span class="s1">nextLine</span><span class="s3">();</span>
+
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">input</span><span class="s3">.</span><span class="s1">equals</span><span class="s3">(</span><span class="s4">&quot;q&quot;</span><span class="s3">)) {</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Игра окончена! Ты сдался :(&quot;</span><span class="s3">);</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Сундук был на координатах: (&quot; </span><span class="s3">+ </span><span class="s1">treasureX </span><span class="s3">+ </span><span class="s4">&quot;, &quot; </span><span class="s3">+ </span><span class="s1">treasureY </span><span class="s3">+ </span><span class="s4">&quot;)&quot;</span><span class="s3">);</span>
+                <span class="s2">break</span><span class="s3">;</span>
+            <span class="s3">}</span>
+
+            <span class="s0">// Запоминаем старые координаты</span>
+            <span class="s2">int </span><span class="s1">oldX </span><span class="s3">= </span><span class="s1">playerX</span><span class="s3">;</span>
+            <span class="s2">int </span><span class="s1">oldY </span><span class="s3">= </span><span class="s1">playerY</span><span class="s3">;</span>
+            <span class="s2">int </span><span class="s1">newX </span><span class="s3">= </span><span class="s1">playerX</span><span class="s3">;</span>
+            <span class="s2">int </span><span class="s1">newY </span><span class="s3">= </span><span class="s1">playerY</span><span class="s3">;</span>
+
+            <span class="s0">// Обрабатываем движение</span>
+            <span class="s2">switch </span><span class="s3">(</span><span class="s1">input</span><span class="s3">) {</span>
+                <span class="s2">case </span><span class="s4">&quot;w&quot;</span><span class="s3">: </span><span class="s1">newY</span><span class="s3">++; </span><span class="s2">break</span><span class="s3">;</span>
+                <span class="s2">case </span><span class="s4">&quot;s&quot;</span><span class="s3">: </span><span class="s1">newY</span><span class="s3">--; </span><span class="s2">break</span><span class="s3">;</span>
+                <span class="s2">case </span><span class="s4">&quot;a&quot;</span><span class="s3">: </span><span class="s1">newX</span><span class="s3">--; </span><span class="s2">break</span><span class="s3">;</span>
+                <span class="s2">case </span><span class="s4">&quot;d&quot;</span><span class="s3">: </span><span class="s1">newX</span><span class="s3">++; </span><span class="s2">break</span><span class="s3">;</span>
+                <span class="s2">default</span><span class="s3">:</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Неизвестная команда! Используй w, s, a, d или q&quot;</span><span class="s3">);</span>
+                    <span class="s2">continue</span><span class="s3">;</span>
+            <span class="s3">}</span>
+
+            <span class="s0">// Проверка границ</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">newX </span><span class="s3">&lt; </span><span class="s1">MIN_X </span><span class="s3">|| </span><span class="s1">newX </span><span class="s3">&gt; </span><span class="s1">MAX_X </span><span class="s3">|| </span><span class="s1">newY </span><span class="s3">&lt; </span><span class="s1">MIN_Y </span><span class="s3">|| </span><span class="s1">newY </span><span class="s3">&gt; </span><span class="s1">MAX_Y</span><span class="s3">) {</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;❌ Там граница карты! Дальше идти нельзя.&quot;</span><span class="s3">);</span>
+                <span class="s2">continue</span><span class="s3">;</span>
+            <span class="s3">}</span>
+
+            <span class="s0">// Обновляем координаты игрока</span>
+            <span class="s1">playerX </span><span class="s3">= </span><span class="s1">newX</span><span class="s3">;</span>
+            <span class="s1">playerY </span><span class="s3">= </span><span class="s1">newY</span><span class="s3">;</span>
+
+            <span class="s0">// --- ДВИЖЕНИЕ МОНСТРА (монстр тоже ходит!) ---</span>
+            <span class="s1">moveMonster</span><span class="s3">(</span><span class="s1">monster</span><span class="s3">, </span><span class="s1">MIN_X</span><span class="s3">, </span><span class="s1">MAX_X</span><span class="s3">, </span><span class="s1">MIN_Y</span><span class="s3">, </span><span class="s1">MAX_Y</span><span class="s3">, </span><span class="s1">random</span><span class="s3">);</span>
+
+            <span class="s0">// Показываем карту</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">();</span>
+            <span class="s1">displayMapWithMonster</span><span class="s3">(</span><span class="s1">playerX</span><span class="s3">, </span><span class="s1">playerY</span><span class="s3">, </span><span class="s1">monster</span><span class="s3">, </span><span class="s1">treasureX</span><span class="s3">, </span><span class="s1">treasureY</span><span class="s3">, </span><span class="s1">MIN_X</span><span class="s3">, </span><span class="s1">MAX_X</span><span class="s3">, </span><span class="s1">MIN_Y</span><span class="s3">, </span><span class="s1">MAX_Y</span><span class="s3">, </span><span class="s2">false</span><span class="s3">);</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Твои координаты: (&quot; </span><span class="s3">+ </span><span class="s1">playerX </span><span class="s3">+ </span><span class="s4">&quot;, &quot; </span><span class="s3">+ </span><span class="s1">playerY </span><span class="s3">+ </span><span class="s4">&quot;)&quot;</span><span class="s3">);</span>
+
+            <span class="s0">// Проверка на столкновение с монстром</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">playerX </span><span class="s3">== </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">x </span><span class="s3">&amp;&amp; </span><span class="s1">playerY </span><span class="s3">== </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">y</span><span class="s3">) {</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">💀 ОЙ! Ты столкнулся с монстром &quot; </span><span class="s3">+ </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">name </span><span class="s3">+ </span><span class="s4">&quot;!&quot;</span><span class="s3">);</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;Монстр сильнее тебя. Игра окончена!&quot;</span><span class="s3">);</span>
+                <span class="s1">treasureFound </span><span class="s3">= </span><span class="s2">true</span><span class="s3">; </span><span class="s0">// Завершаем игру</span>
+                <span class="s2">break</span><span class="s3">;</span>
+            <span class="s3">}</span>
+
+            <span class="s0">// Проверка на нахождение сокровища</span>
+            <span class="s2">if </span><span class="s3">(</span><span class="s1">playerX </span><span class="s3">== </span><span class="s1">treasureX </span><span class="s3">&amp;&amp; </span><span class="s1">playerY </span><span class="s3">== </span><span class="s1">treasureY</span><span class="s3">) {</span>
+                <span class="s1">treasureFound </span><span class="s3">= </span><span class="s2">true</span><span class="s3">;</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;</span><span class="s2">\n</span><span class="s4">🎉🎉🎉 ПОЗДРАВЛЯЮ! Ты нашел сундук с сокровищами! 🎉🎉🎉&quot;</span><span class="s3">);</span>
+                <span class="s1">displayMapWithMonster</span><span class="s3">(</span><span class="s1">playerX</span><span class="s3">, </span><span class="s1">playerY</span><span class="s3">, </span><span class="s1">monster</span><span class="s3">, </span><span class="s1">treasureX</span><span class="s3">, </span><span class="s1">treasureY</span><span class="s3">, </span><span class="s1">MIN_X</span><span class="s3">, </span><span class="s1">MAX_X</span><span class="s3">, </span><span class="s1">MIN_Y</span><span class="s3">, </span><span class="s1">MAX_Y</span><span class="s3">, </span><span class="s2">true</span><span class="s3">);</span>
+            <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+                <span class="s0">// Подсказка о расстоянии до сокровища</span>
+                <span class="s2">int </span><span class="s1">distance </span><span class="s3">= </span><span class="s1">Math</span><span class="s3">.</span><span class="s1">abs</span><span class="s3">(</span><span class="s1">playerX </span><span class="s3">- </span><span class="s1">treasureX</span><span class="s3">) + </span><span class="s1">Math</span><span class="s3">.</span><span class="s1">abs</span><span class="s3">(</span><span class="s1">playerY </span><span class="s3">- </span><span class="s1">treasureY</span><span class="s3">);</span>
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">distance </span><span class="s3">&lt;= </span><span class="s5">2</span><span class="s3">) {</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;🔥 Совсем рядом с сокровищем!&quot;</span><span class="s3">);</span>
+                <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">distance </span><span class="s3">&lt;= </span><span class="s5">4</span><span class="s3">) {</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;👃 Теплее...&quot;</span><span class="s3">);</span>
+                <span class="s3">} </span><span class="s2">else </span><span class="s3">{</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;❄️ Холодно...&quot;</span><span class="s3">);</span>
+                <span class="s3">}</span>
+
+                <span class="s0">// Подсказка о монстре</span>
+                <span class="s2">int </span><span class="s1">monsterDistance </span><span class="s3">= </span><span class="s1">Math</span><span class="s3">.</span><span class="s1">abs</span><span class="s3">(</span><span class="s1">playerX </span><span class="s3">- </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">x</span><span class="s3">) + </span><span class="s1">Math</span><span class="s3">.</span><span class="s1">abs</span><span class="s3">(</span><span class="s1">playerY </span><span class="s3">- </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">y</span><span class="s3">);</span>
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">monsterDistance </span><span class="s3">&lt;= </span><span class="s5">1</span><span class="s3">) {</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;👾 МОНСТР СОВСЕМ РЯДОМ!!! БЕГИ!&quot;</span><span class="s3">);</span>
+                <span class="s3">} </span><span class="s2">else if </span><span class="s3">(</span><span class="s1">monsterDistance </span><span class="s3">&lt;= </span><span class="s5">3</span><span class="s3">) {</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;👾 Ты слышишь рычание монстра где-то рядом...&quot;</span><span class="s3">);</span>
+                <span class="s3">}</span>
+            <span class="s3">}</span>
+        <span class="s3">}</span>
+
+        <span class="s1">scanner</span><span class="s3">.</span><span class="s1">close</span><span class="s3">();</span>
+    <span class="s3">}</span>
+
+    <span class="s6">/**</span>
+     <span class="s6">* Метод для движения монстра</span>
+     <span class="s6">*/</span>
+    <span class="s2">public static void </span><span class="s1">moveMonster</span><span class="s3">(</span><span class="s1">Monster monster</span><span class="s3">, </span><span class="s2">int </span><span class="s1">minX</span><span class="s3">, </span><span class="s2">int </span><span class="s1">maxX</span><span class="s3">, </span><span class="s2">int </span><span class="s1">minY</span><span class="s3">, </span><span class="s2">int </span><span class="s1">maxY</span><span class="s3">, </span><span class="s1">Random random</span><span class="s3">) {</span>
+        <span class="s0">// Монстр двигается случайно</span>
+        <span class="s2">int </span><span class="s1">direction </span><span class="s3">= </span><span class="s1">random</span><span class="s3">.</span><span class="s1">nextInt</span><span class="s3">(</span><span class="s5">4</span><span class="s3">); </span><span class="s0">// 0, 1, 2 или 3</span>
+
+        <span class="s2">int </span><span class="s1">newX </span><span class="s3">= </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">x</span><span class="s3">;</span>
+        <span class="s2">int </span><span class="s1">newY </span><span class="s3">= </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">y</span><span class="s3">;</span>
+
+        <span class="s2">switch </span><span class="s3">(</span><span class="s1">direction</span><span class="s3">) {</span>
+            <span class="s2">case </span><span class="s5">0</span><span class="s3">: </span><span class="s1">newY</span><span class="s3">++; </span><span class="s2">break</span><span class="s3">; </span><span class="s0">// вверх</span>
+            <span class="s2">case </span><span class="s5">1</span><span class="s3">: </span><span class="s1">newY</span><span class="s3">--; </span><span class="s2">break</span><span class="s3">; </span><span class="s0">// вниз</span>
+            <span class="s2">case </span><span class="s5">2</span><span class="s3">: </span><span class="s1">newX</span><span class="s3">--; </span><span class="s2">break</span><span class="s3">; </span><span class="s0">// влево</span>
+            <span class="s2">case </span><span class="s5">3</span><span class="s3">: </span><span class="s1">newX</span><span class="s3">++; </span><span class="s2">break</span><span class="s3">; </span><span class="s0">// вправо</span>
+        <span class="s3">}</span>
+
+        <span class="s0">// Проверяем, чтобы монстр не ушел за границы</span>
+        <span class="s2">if </span><span class="s3">(</span><span class="s1">newX </span><span class="s3">&gt;= </span><span class="s1">minX </span><span class="s3">&amp;&amp; </span><span class="s1">newX </span><span class="s3">&lt;= </span><span class="s1">maxX </span><span class="s3">&amp;&amp; </span><span class="s1">newY </span><span class="s3">&gt;= </span><span class="s1">minY </span><span class="s3">&amp;&amp; </span><span class="s1">newY </span><span class="s3">&lt;= </span><span class="s1">maxY</span><span class="s3">) {</span>
+            <span class="s1">monster</span><span class="s3">.</span><span class="s1">x </span><span class="s3">= </span><span class="s1">newX</span><span class="s3">;</span>
+            <span class="s1">monster</span><span class="s3">.</span><span class="s1">y </span><span class="s3">= </span><span class="s1">newY</span><span class="s3">;</span>
+        <span class="s3">}</span>
+    <span class="s3">}</span>
+
+    <span class="s6">/**</span>
+     <span class="s6">* Метод для отображения карты с игроком, монстром и сокровищем</span>
+     <span class="s6">*/</span>
+    <span class="s2">public static void </span><span class="s1">displayMapWithMonster</span><span class="s3">(</span><span class="s2">int </span><span class="s1">playerX</span><span class="s3">, </span><span class="s2">int </span><span class="s1">playerY</span><span class="s3">, </span><span class="s1">Monster monster</span><span class="s3">,</span>
+                                             <span class="s2">int </span><span class="s1">treasureX</span><span class="s3">, </span><span class="s2">int </span><span class="s1">treasureY</span><span class="s3">,</span>
+                                             <span class="s2">int </span><span class="s1">minX</span><span class="s3">, </span><span class="s2">int </span><span class="s1">maxX</span><span class="s3">, </span><span class="s2">int </span><span class="s1">minY</span><span class="s3">, </span><span class="s2">int </span><span class="s1">maxY</span><span class="s3">,</span>
+                                             <span class="s2">boolean </span><span class="s1">showTreasure</span><span class="s3">) {</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;🗺️ КАРТА:&quot;</span><span class="s3">);</span>
+
+        <span class="s0">// Верхняя граница</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;    &quot;</span><span class="s3">);</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">x </span><span class="s3">= </span><span class="s1">minX</span><span class="s3">; </span><span class="s1">x </span><span class="s3">&lt;= </span><span class="s1">maxX</span><span class="s3">; </span><span class="s1">x</span><span class="s3">++) {</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;+---&quot;</span><span class="s3">);</span>
+        <span class="s3">}</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;+&quot;</span><span class="s3">);</span>
+
+        <span class="s0">// Отрисовка карты сверху вниз</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">y </span><span class="s3">= </span><span class="s1">maxY</span><span class="s3">; </span><span class="s1">y </span><span class="s3">&gt;= </span><span class="s1">minY</span><span class="s3">; </span><span class="s1">y</span><span class="s3">--) {</span>
+            <span class="s0">// Номер строки</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">printf</span><span class="s3">(</span><span class="s4">&quot;%3d &quot;</span><span class="s3">, </span><span class="s1">y</span><span class="s3">);</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;|&quot;</span><span class="s3">);</span>
+
+            <span class="s0">// Отрисовка клеток</span>
+            <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">x </span><span class="s3">= </span><span class="s1">minX</span><span class="s3">; </span><span class="s1">x </span><span class="s3">&lt;= </span><span class="s1">maxX</span><span class="s3">; </span><span class="s1">x</span><span class="s3">++) {</span>
+                <span class="s2">if </span><span class="s3">(</span><span class="s1">x </span><span class="s3">== </span><span class="s1">playerX </span><span class="s3">&amp;&amp; </span><span class="s1">y </span><span class="s3">== </span><span class="s1">playerY</span><span class="s3">) {</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;👤|&quot;</span><span class="s3">); </span><span class="s0">// Игрок</span>
+                <span class="s3">}</span>
+                <span class="s2">else if </span><span class="s3">(</span><span class="s1">x </span><span class="s3">== </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">x </span><span class="s3">&amp;&amp; </span><span class="s1">y </span><span class="s3">== </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">y</span><span class="s3">) {</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;👾|&quot;</span><span class="s3">); </span><span class="s0">// Монстр</span>
+                <span class="s3">}</span>
+                <span class="s2">else if </span><span class="s3">(</span><span class="s1">showTreasure </span><span class="s3">&amp;&amp; </span><span class="s1">x </span><span class="s3">== </span><span class="s1">treasureX </span><span class="s3">&amp;&amp; </span><span class="s1">y </span><span class="s3">== </span><span class="s1">treasureY</span><span class="s3">) {</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;💰|&quot;</span><span class="s3">); </span><span class="s0">// Сокровище (только если найдено)</span>
+                <span class="s3">}</span>
+                <span class="s2">else </span><span class="s3">{</span>
+                    <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;  |&quot;</span><span class="s3">); </span><span class="s0">// Пустая клетка</span>
+                <span class="s3">}</span>
+            <span class="s3">}</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">();</span>
+
+            <span class="s0">// Разделительная линия</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;    &quot;</span><span class="s3">);</span>
+            <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">x </span><span class="s3">= </span><span class="s1">minX</span><span class="s3">; </span><span class="s1">x </span><span class="s3">&lt;= </span><span class="s1">maxX</span><span class="s3">; </span><span class="s1">x</span><span class="s3">++) {</span>
+                <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;+---&quot;</span><span class="s3">);</span>
+            <span class="s3">}</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;+&quot;</span><span class="s3">);</span>
+        <span class="s3">}</span>
+
+        <span class="s0">// Координаты по X</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">print</span><span class="s3">(</span><span class="s4">&quot;    &quot;</span><span class="s3">);</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s2">int </span><span class="s1">x </span><span class="s3">= </span><span class="s1">minX</span><span class="s3">; </span><span class="s1">x </span><span class="s3">&lt;= </span><span class="s1">maxX</span><span class="s3">; </span><span class="s1">x</span><span class="s3">++) {</span>
+            <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">printf</span><span class="s3">(</span><span class="s4">&quot; %2d &quot;</span><span class="s3">, </span><span class="s1">x</span><span class="s3">);</span>
+        <span class="s3">}</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">();</span>
+
+        <span class="s0">// Легенда</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s4">&quot;👤 Игрок | 👾 Монстр &quot; </span><span class="s3">+ </span><span class="s1">monster</span><span class="s3">.</span><span class="s1">name </span><span class="s3">+ </span><span class="s4">&quot; | 💰 Сокровище&quot;</span><span class="s3">);</span>
+    <span class="s3">}</span>
+<span class="s3">}</span></pre>
+</body>
+</html>
